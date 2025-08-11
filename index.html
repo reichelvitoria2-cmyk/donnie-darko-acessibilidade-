@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donnie Darko - Site Acessível</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        background-color: #f9f9f9;
+        color: #333;
+        transition: all 0.3s ease;
+        font-size: 16px;
+    }
+
+    header {
+        background: #333;
+        color: white;
+        padding: 1rem;
+        text-align: center;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 10px;
+    }
+
+    nav button {
+        padding: 5px 10px;
+        border: none;
+        cursor: pointer;
+        background: #555;
+        color: white;
+        border-radius: 4px;
+        transition: background 0.3s ease;
+    }
+
+    nav button:hover {
+        background: #777;
+    }
+
+    section {
+        padding: 1.5rem;
+        max-width: 800px;
+        margin: auto;
+    }
+
+    img {
+        max-width: 100%;
+        border-radius: 8px;
+        margin: 10px 0;
+        transition: transform 0.3s ease;
+    }
+
+    img:hover {
+        transform: scale(1.03);
+    }
+
+    /* Alto contraste */
+    body.alto-contraste {
+        background-color: #000;
+        color: #fff;
+    }
+
+    body.alto-contraste a {
+        color: yellow;
+    }
+
+    /* Transições */
+    * {
+        transition: all 0.3s ease;
+    }
+</style>
+</head>
+<body>
+    <header>
+        <h1>Donnie Darko</h1>
+        <p>Explorando o universo misterioso do clássico cult</p>
+        
+        <!-- Menu de acessibilidade -->
+        <nav>
+            <button onclick="aumentarFonte()">A+</button>
+            <button onclick="diminuirFonte()">A−</button>
+            <button onclick="toggleContraste()">Alto Contraste</button>
+        </nav>
+    </header>
+
+    <section>
+        <h2>Sobre o Filme</h2>
+        <p>
+            <strong>Donnie Darko</strong> é um filme de 2001 dirigido por Richard Kelly. 
+            Mistura suspense psicológico, ficção científica e drama adolescente. 
+            É famoso por seu enredo complexo e atmosfera sombria.
+        </p>
+        <img src="https://upload.wikimedia.org/wikipedia/en/d/db/Donnie_Darko_poster.jpg" 
+             alt="Pôster do filme Donnie Darko com a silhueta de um coelho assustador">
+    </section>
+
+    <section>
+        <h2>Personagens</h2>
+        <ul>
+            <li>Donnie Darko — interpretado por Jake Gyllenhaal</li>
+            <li>Frank — a figura misteriosa do coelho</li>
+            <li>Gretchen Ross — interpretada por Jena Malone</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Trilha Sonora</h2>
+        <p>
+            A trilha sonora inclui músicas marcantes dos anos 80 e a famosa versão de 
+            <em>Mad World</em> por Gary Jules.
+        </p>
+    </section>
+
+    <footer style="text-align:center; padding:1rem;">
+        <p>Imagens sob licença Creative Commons | Site exemplo com acessibilidade</p>
+    </footer>
+
+<script>
+    let tamanhoFonte = 16;
+
+    function aumentarFonte() {
+        tamanhoFonte += 2;
+        document.body.style.fontSize = tamanhoFonte + "px";
+    }
+
+    function diminuirFonte() {
+        if (tamanhoFonte > 10) {
+            tamanhoFonte -= 2;
+            document.body.style.fontSize = tamanhoFonte + "px";
+        }
+    }
+
+    function toggleContraste() {
+        document.body.classList.toggle("alto-contraste");
+    }
+</script>
+</body>
+</html>
